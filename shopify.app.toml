@@ -1,0 +1,49 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "14aae53900b55ee9fb76749d7b30be33"
+name = "testing-app"
+handle = "testing-app-751"
+application_url = "https://trap-forty-ra-external.trycloudflare.com"
+embedded = true
+
+[build]
+include_config_on_deploy = true
+automatically_update_urls_on_dev = true
+
+[webhooks]
+api_version = "2025-07"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks/app/uninstalled"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "/webhooks/app/scopes_update"
+
+  # Fitness Booking System Webhooks - Point to dedicated webhook server
+  [[webhooks.subscriptions]]
+  topics = [ "customers/create", "customers/update" ]
+  uri = "https://apimailbroker.ddns.net/webhooks/customers"
+
+  [[webhooks.subscriptions]]
+  topics = [ "orders/create", "orders/paid", "orders/updated" ]
+  uri = "https://apimailbroker.ddns.net/webhooks/orders"
+
+  [[webhooks.subscriptions]]
+  topics = [ "orders/cancelled" ]
+  uri = "https://apimailbroker.ddns.net/webhooks/orders/cancelled"
+
+  [[webhooks.subscriptions]]
+  topics = [ "products/create", "products/update" ]
+  uri = "https://apimailbroker.ddns.net/webhooks/products"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "write_products,read_customers,read_orders"
+
+[auth]
+redirect_urls = ["https://trap-forty-ra-external.trycloudflare.com/auth/callback", "https://trap-forty-ra-external.trycloudflare.com/auth/shopify/callback", "https://trap-forty-ra-external.trycloudflare.com/api/auth/callback"]
+
+[pos]
+embedded = false

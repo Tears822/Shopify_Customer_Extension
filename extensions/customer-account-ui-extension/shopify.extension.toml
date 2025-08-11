@@ -1,0 +1,16 @@
+api_version = "2025-07"
+
+[[extensions]]
+type = "ui_extension"
+name = "Fitness Booking Order Extension"
+handle = "fitness-booking-order-extension"
+description = "Fitness class booking extension displayed on customer order pages"
+
+[[extensions.targeting]]
+module = "./src/OrderStatusBlock.tsx"
+target = "customer-account.order-status.block.render"
+default_placement = "ORDER_SUMMARY3"
+
+[extensions.capabilities]
+api_access = true
+network_access = true
